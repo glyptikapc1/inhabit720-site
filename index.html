@@ -7,6 +7,7 @@
 <meta name="description" content="Inhabit. Coming soon.">
 <meta property="og:title" content="Inhabit · Coming soon">
 <meta property="og:image" content="https://inhabit720.com/poster.jpg">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
   @font-face { font-family: Cormorant; src: url(CormorantGaramond-400.woff2) format("woff2"); }
   @font-face { font-family: Jost; src: url(Jost-VF.woff2) format("woff2"); font-weight: 100 900; }
@@ -24,6 +25,7 @@
   #mute { position: fixed; right: 20px; bottom: 20px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(247,244,239,.4);
           background: rgba(0,0,0,.4); color: #F7F4EF; cursor: pointer; display: none; place-items: center; }
   #mute.show { display: grid; }
+  #logo { position: fixed; top: clamp(16px, 3vw, 36px); left: clamp(16px, 3vw, 40px); width: clamp(150px, 16vw, 240px); height: auto; z-index: 2; pointer-events: none; }
 </style>
 </head>
 <body>
@@ -34,6 +36,15 @@
   <span class="t">Tap for sound</span>
   <span class="s">Inhabit · Coming soon</span>
 </button>
+<!-- brand logo (logo/inhabit-logo-horizontal-dark.svg) with its background rect removed -->
+<svg id="logo" viewBox="0 0 480 140" role="img" aria-label="Inhabit">
+  <g transform="translate(0,10)">
+    <path d="M30 110 V52 A30 30 0 0 1 90 52 V110" fill="none" stroke="#F7F4EF" stroke-width="6" stroke-linecap="round"/>
+    <line x1="60" y1="52" x2="60" y2="110" stroke="#F7F4EF" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="50" cy="84" r="4.5" fill="#B08D57"/>
+  </g>
+  <text x="150" y="92" font-family="Jost, 'Helvetica Neue', Arial, sans-serif" font-weight="300" font-size="72" letter-spacing="4" fill="#F7F4EF">inhabit</text>
+</svg>
 <button id="mute" aria-label="Mute">🔊</button>
 <script>
   const v = document.getElementById('v'), enter = document.getElementById('enter'), mute = document.getElementById('mute');
