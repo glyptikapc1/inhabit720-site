@@ -8,12 +8,37 @@
 <meta property="og:title" content="Inhabit · Coming soon">
 <meta property="og:image" content="https://inhabit720.com/poster.jpg">
 <style>
+  @font-face { font-family: Cormorant; src: url(CormorantGaramond-400.woff2) format("woff2"); }
+  @font-face { font-family: Jost; src: url(Jost-VF.woff2) format("woff2"); font-weight: 100 900; }
   html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
   video { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+  #enter { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+           background: rgba(0,0,0,.55); border: 0; color: #F7F4EF; cursor: pointer; font: inherit; transition: opacity .6s; }
+  #enter.gone { opacity: 0; pointer-events: none; }
+  #enter .ring { width: 96px; height: 96px; border-radius: 50%; border: 1.5px solid #B08D57; display: grid; place-items: center;
+                 box-shadow: 0 0 40px rgba(176,141,87,.45); animation: pulse 2.4s ease-in-out infinite; }
+  #enter .t { font-family: Cormorant, Georgia, serif; font-size: clamp(28px, 4vw, 44px); letter-spacing: .02em; }
+  #enter .s { font-family: Jost, system-ui, sans-serif; font-size: 13px; letter-spacing: .28em; text-transform: uppercase; color: #B08D57; }
+  #enter:focus-visible .ring { outline: 2px solid #F7F4EF; outline-offset: 6px; }
+  @keyframes pulse { 50% { transform: scale(1.08); box-shadow: 0 0 70px rgba(176,141,87,.7); } }
+  #mute { position: fixed; right: 20px; bottom: 20px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(247,244,239,.4);
+          background: rgba(0,0,0,.4); color: #F7F4EF; cursor: pointer; display: none; place-items: center; }
+  #mute.show { display: grid; }
 </style>
 </head>
 <body>
-<!-- muted + playsinline are required for browsers to autoplay -->
-<video src="teaser.mp4" poster="poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Inhabit teaser: Day One"></video>
+<!-- muted + playsinline let it autoplay; the button below turns sound on -->
+<video id="v" src="teaser.mp4" poster="poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Inhabit teaser: Day One"></video>
+<button id="enter" aria-label="Play the teaser with sound">
+  <span class="ring"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#F7F4EF" stroke-width="1.4"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></span>
+  <span class="t">Tap for sound</span>
+  <span class="s">Inhabit · Coming soon</span>
+</button>
+<button id="mute" aria-label="Mute">🔊</button>
+<script>
+  const v = document.getElementById('v'), enter = document.getElementById('enter'), mute = document.getElementById('mute');
+  enter.onclick = () => { v.muted = false; v.currentTime = 0; v.play(); enter.classList.add('gone'); mute.classList.add('show'); };
+  mute.onclick = () => { v.muted = !v.muted; mute.textContent = v.muted ? '🔇' : '🔊'; mute.setAttribute('aria-label', v.muted ? 'Unmute' : 'Mute'); };
+</script>
 </body>
 </html>
